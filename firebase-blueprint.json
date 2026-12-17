@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile for cloud backup ownership",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "GameBackup": {
+      "title": "GameBackup",
+      "description": "Cloud save backup slot containing structured GameState map",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slotName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "countryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "countryName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "leaderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "simDateStr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "totalDays": {
+          "type": "number"
+        },
+        "treasury": {
+          "type": "number"
+        },
+        "gdpB": {
+          "type": "number"
+        },
+        "saveData": {
+          "type": "object",
+          "properties": {}
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "slotName",
+        "countryId",
+        "countryName",
+        "leaderName",
+        "simDateStr",
+        "totalDays",
+        "treasury",
+        "gdpB",
+        "saveData",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document"
+    },
+    "/users/{userId}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/GameBackup" },
+      "description": "Owner-only cloud save backup slots"
+    }
+  }
+}

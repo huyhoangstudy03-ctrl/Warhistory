@@ -1,0 +1,6 @@
+{
+  "name": "Địa Cầu Quyền Lực 3D",
+  "description": "Trò chơi chiến lược địa chính trị 3D tương tác toàn cầu với bản đồ đầy đủ các quốc gia, ngoại giao, kinh tế và nghiên cứu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
